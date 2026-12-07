@@ -1,6 +1,6 @@
 # Minimum-CVaR portfolios with Monte Carlo scenarios
 
-I build stock portfolios that minimize Conditional Value-at-Risk (CVaR), the average loss in the worst 5% of outcomes, using simulated scenarios. I then test them on 26 years of data.
+This project builds stock portfolios that minimize Conditional Value-at-Risk (CVaR), the average loss in the worst 5% of outcomes, using simulated scenarios. The portfolios are then tested on 26 years of data.
 
 ![Backtest](results/backtest.png)
 
