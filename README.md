@@ -49,7 +49,3 @@ minimize ζ + 1/((1−α)·S) · Σ y_s, subject to y_s ≥ loss_s(w) − ζ, y_
 **Latin hypercube sampling helps, antithetic variates do not (right).** Latin hypercube sampling lowers the variance of the optimal CVaR by a factor of about 1.4–1.5. Antithetic variates give 1.0–1.3. CVaR depends only on the worst 5% of scenarios, and the mirror image of a bad scenario is a good one, so the pairs do not cancel errors in the tail.
 
 All numbers, including the weights per industry, are in [results/results.md](results/results.md).
-
-## Background
-
-This started from computer exercises in TPPE61 Financial Optimization at Linköping University, where I wrote CVaR optimization in AMPL and Monte Carlo scenario generation in MATLAB. This repository is my own extension in Python, with open data, a study of the Monte Carlo error and an out-of-sample backtest.
