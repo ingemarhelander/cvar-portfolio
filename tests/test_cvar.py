@@ -16,7 +16,9 @@ def test_lp_cvar_equals_empirical_cvar():
     losses = -(gross - 1) @ w
     assert np.isclose(w.sum(), 1) and np.all(w >= -1e-9)
     assert np.isclose(cvar, empirical_cvar(losses, 0.95), atol=1e-8)
-    assert np.isclose(var, np.sort(losses)[-51], atol=1e-3) or var <= np.sort(losses)[-50]
+    # The optimal zeta (VaR) lies between the 51st and the 50th largest loss.
+    worst = np.sort(losses)[::-1]
+    assert worst[50] - 1e-8 <= var <= worst[49] + 1e-8
 
 
 def test_lp_beats_every_single_asset():

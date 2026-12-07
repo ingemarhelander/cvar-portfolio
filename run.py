@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 DT = 1 / 252
+END = "2026-09-30"         # fixed end date, so the results do not change when new data is published
 HORIZON = 1 / 12           # one month
 ALPHA = 0.95
 EST_DAYS_MU = 10 * 252     # 10 years for the drift, as in the course code
@@ -112,7 +113,7 @@ def summary(days, ret):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    dates, names, lr = load_industry_returns(start="1990-01-01")
+    dates, names, lr = load_industry_returns(start="1990-01-01", end=END)
     lines = [f"Data: 10 value-weighted US industry portfolios, Kenneth French Data Library, "
              f"{dates[0]} to {dates[-1]}.", ""]
 

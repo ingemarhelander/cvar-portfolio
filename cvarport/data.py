@@ -41,11 +41,11 @@ def parse_first_table(text):
     return np.array(dates), columns, np.array(rows)
 
 
-def load_industry_returns(start="1990-01-01"):
-    """Daily log returns of the 10 value-weighted US industry portfolios from `start`."""
+def load_industry_returns(start="1990-01-01", end="2100-01-01"):
+    """Daily log returns of the 10 value-weighted US industry portfolios from `start` to `end`."""
     text = download_french("10_Industry_Portfolios_daily_CSV")
     dates, columns, values = parse_first_table(text)
-    keep = dates >= np.datetime64(start)
+    keep = (dates >= np.datetime64(start)) & (dates <= np.datetime64(end))
     if np.any(values[keep] <= -99.99):
         raise ValueError("Missing values in the data")
     return dates[keep], columns, np.log1p(values[keep] / 100)

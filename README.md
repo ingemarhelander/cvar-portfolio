@@ -6,13 +6,15 @@ This project builds stock portfolios that minimize Conditional Value-at-Risk (CV
 
 ## How to run
 
+Requires Python 3.10 or newer.
+
 ```bash
 pip install -r requirements.txt
 python run.py      # downloads the data and writes results/ (about 7 minutes)
 pytest             # 6 tests
 ```
 
-The data is daily returns of the 10 value-weighted US industry portfolios from the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), 1990–2026. `run.py` downloads it.
+The data is daily returns of the 10 value-weighted US industry portfolios from the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), 1990-01-02 to 2026-09-30. `run.py` downloads it.
 
 ## What it does
 
@@ -44,7 +46,7 @@ minimize ζ + 1/((1−α)·S) · Σ y_s, subject to y_s ≥ loss_s(w) − ζ, y_
 
 ![Variance reduction](results/variance_reduction.png)
 
-**Few scenarios make the risk look too low (left).** With 100 scenarios the average optimal CVaR is 2.95%. With 4000 it is 3.66%. The optimizer picks weights that look good on the sampled scenarios, so the in-sample CVaR is biased low.
+**Few scenarios make the risk look too low (left).** With 100 scenarios the average optimal CVaR is 2.95%. With 4000 it is 3.66%. There are two reasons. The CVaR estimate of a fixed portfolio is biased low when few scenarios fall in the tail (5 of 100). The optimizer also picks weights that look good on the sampled scenarios, which pushes the estimate down further.
 
 **Latin hypercube sampling helps, antithetic variates do not (right).** Latin hypercube sampling lowers the variance of the optimal CVaR by a factor of about 1.4–1.5. Antithetic variates give 1.0–1.3. CVaR depends only on the worst 5% of scenarios, and the mirror image of a bad scenario is a good one, so the pairs do not cancel errors in the tail.
 
